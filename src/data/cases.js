@@ -112,7 +112,7 @@ export const cases = {
       ] },
       { tone: 'dark', title: 'Typography and color', text: 'The gold comes from the logo. A light serif carries the product names and a simple sans does the technical work.', blocks: [
         { type: 'fonts', items: [{ name: 'Cormorant Garamond', family: "'Cormorant Garamond', serif", use: 'Headings', weight: 500 }, { name: 'DM Sans', family: "'DM Sans', sans-serif", use: 'Body text and buttons', weight: 500 }] },
-        { type: 'colors', items: [['Gold', '#997D46', '#1E1E1E'], ['Dark', '#1E1E1E', '#FFFFFF'], ['Stone', '#F2F0ED', '#1E1E1E'], ['White', '#FFFFFF', '#1E1E1E']] },
+        { type: 'colors', items: [['Gold', '#997D46', '#000000'], ['Dark', '#1E1E1E', '#FFFFFF'], ['Stone', '#F2F0ED', '#1E1E1E'], ['White', '#FFFFFF', '#1E1E1E']] },
       ] },
       { tone: 'alt', title: 'Built for trade', text: 'Installers and retailers get their own pages, with a clear list of what a partner receives.', blocks: [
         { type: 'shot', img: ['trade', 1440, 930], cap: 'Trade partnerships' },

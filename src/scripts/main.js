@@ -96,7 +96,7 @@ function intro(delay = 0) {
   const tl = gsap.timeline({ delay });
   const lines = $$('.hero .l');
   gsap.set(lines, { visibility: 'visible' });
-  const text = SplitText.create(lines, { type: 'lines', mask: 'lines', linesClass: 'ln' });
+  const text = SplitText.create(lines, { aria: 'none', type: 'lines', mask: 'lines', linesClass: 'ln' });
   // Room for descenders inside the masks.
   text.masks.forEach((m) => { m.style.paddingBottom = '.18em'; m.style.marginBottom = '-.18em'; });
   tl.from(text.lines, { yPercent: 125, duration: 0.9, stagger: 0.08, onComplete: () => text.revert() }, 0);
@@ -133,7 +133,7 @@ function loader() {
     const x = Math.max(0, (W - box.w) / 2), y = Math.max(0, (H - box.h) / 2);
     page.style.clipPath = box.open ? `inset(${y}px ${x}px calc(100% - ${H - y}px) ${x}px)` : 'inset(50%)';
   };
-  const chars = SplitText.create(name, { type: 'chars', mask: 'chars' });
+  const chars = SplitText.create(name, { aria: 'none', type: 'chars', mask: 'chars' });
   gsap.set(name, { opacity: 1 });
   const r = document.createRange(); r.selectNodeContents(name); const nb = r.getBoundingClientRect();
   gsap.timeline({ onComplete: () => { root.classList.remove('loading'); page.style.clipPath = ''; lenis?.start(); ScrollTrigger.refresh(); } })
@@ -175,12 +175,12 @@ function scrollMotion() {
     tl.fromTo($('h3 span', li), { '--s': '0%' }, { '--s': '100%', duration: 0.8, ease: 'power3.inOut' }).to($('h3', li), { opacity: 0.45, duration: 0.4, ease: 'none' }, 0.5).from($('p', li), { opacity: 0, y: 14, duration: 0.5, ease: 'power3.out' }, 0.55);
   }
   for (const el of $$('[data-words]')) {
-    const s = SplitText.create(el, { type: 'words' });
+    const s = SplitText.create(el, { aria: 'none', type: 'words' });
     const c = getComputedStyle(el);
     gsap.fromTo(s.words, { color: c.getPropertyValue('--w0') || '#55544f' }, { color: c.getPropertyValue('--w1') || '#f6f5f2', stagger: 0.1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 50%', scrub: true } });
   }
   for (const el of $$('[data-letters]')) {
-    const s = SplitText.create(el, { type: 'chars', mask: 'chars' });
+    const s = SplitText.create(el, { aria: 'hidden', type: 'chars', mask: 'chars' });
     gsap.from(s.chars, { yPercent: 105, duration: 0.9, stagger: 0.04, scrollTrigger: { trigger: el, start: 'top 95%', once: true } });
   }
   for (const d of $$('.faq details')) {

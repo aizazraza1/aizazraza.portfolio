@@ -46,10 +46,10 @@ const [hs, hw, hh] = c.hero;
             <span class="tag">Before</span><span class="tag right">After</span><i></i>
             <input type="range" min="0" max="100" value="50" aria-label="Compare the old and new page" />
           </div>}
-          {b.type === 'table' && <div class="diff" role="table">{[b.head, ...b.rows].map((r, i) => <div role="row">{r.map((x, j) => <div role={i === 0 ? 'columnheader' : j === 0 ? 'rowheader' : 'cell'} data-h={b.head[j]}>{x}</div>)}</div>)}</div>}
+          {b.type === 'table' && <div class="diff" role="table">{[b.head, ...b.rows].map((r, i) => <div role="row">{r.map((x, j) => <div role={i === 0 ? (x ? 'columnheader' : 'cell') : j === 0 ? 'rowheader' : 'cell'} data-h={b.head[j]}>{x}</div>)}</div>)}</div>}
           {b.type === 'fonts' && <div class="fonts">{b.items.map((f) => <div style={`font-family:${f.family};font-weight:${f.weight ?? 400}`}><p class="aa" aria-hidden="true">Aa</p><h3>{f.name}</h3><p class="use">{f.use}</p><p class="abc" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</p></div>)}</div>}
           {b.type === 'colors' && <ul class="colors">{b.items.map(([n, h, t]) => <li style={`background:${h};color:${t}`}><b>{n}</b><span>{h}</span></li>)}</ul>}
-          {b.type === 'photos' && <ul class="photos">{b.imgs.map(([n, cap]) => <li><div class="shot"><img src={src(n)} alt={cap} loading="lazy" /></div><p>{cap}</p></li>)}</ul>}
+          {b.type === 'photos' && <ul class="photos">{b.imgs.map(([n, cap]) => <li><div class="shot"><img src={src(n)} alt={`${p.name}: ${cap}`} loading="lazy" /></div><p>{cap}</p></li>)}</ul>}
           {b.type === 'systems' && <ul class="systems">{b.imgs.map(([n, name, t]) => <li><div class="shot"><img src={src(n)} width="1440" height="742" alt={`${name}, ${t.toLowerCase()}`} loading="lazy" /></div><h3>{name}<span>{t}</span></h3></li>)}</ul>}
           {b.type === 'phones' && <div class="phones" tabindex="0" role="group" aria-label="Mobile screens">
             {b.video && <div class="film"><video src={`/case/${slug}/${b.video[0]}.mp4`} poster={src(b.video[0])} width={b.video[1]} height={b.video[2]} aria-label={`Scrolling ${p.name} on a phone`} muted loop playsinline preload="none" controls></video><button type="button" class="film-toggle" hidden>Pause</button></div>}
