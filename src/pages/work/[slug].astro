@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contact from '../../components/Contact.astro';
+import { projects, project } from '../../data/site.js';
+import { cases } from '../../data/cases.js';
+export const getStaticPaths = () => Object.keys(cases).map((slug) => ({ params: { slug } }));
+const { slug } = Astro.params;
+const c = cases[slug], p = project(slug);
+const src = (n) => (n.startsWith('/') ? n : `/case/${slug}/${n}.webp`);
+const order = projects.filter((x) => cases[x.slug]);
+const next = order[(order.indexOf(p) + 1) % order.length];
+const tone = (t) => { const [bg, fg, dim] = c.tones[t]; return `--bg:${bg};--fg:${fg};--dim:${dim}`; };
+const abs = (u) => new URL(u, Astro.site).href;
+const schema = [
+  { '@type': 'CreativeWork', name: `${p.name} website`, description: c.description, url: abs(`/work/${slug}`), image: abs(`/case/${slug}/og.jpg`), dateCreated: '2026', creator: { '@id': abs('/#aizaz') } },
+  { '@type': 'BreadcrumbList', itemListElement: [['Work', '/work'], [p.name, `/work/${slug}`]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(u) })) },
+];
+const [hs, hw, hh] = c.hero;
+---
+<Base title={c.title} description={c.description} schema={schema} image={`/case/${slug}/og.jpg`}>
+  <article class="case" style={`--display:${c.font};--text:${c.body ?? "'Manrope Variable',sans-serif"}`}>
+    <header class="hero wrap" id="top">
+      <h1 class="h-xl"><span class="l">{p.name}</span></h1>
+      <div class="intro case-facts">
+        <p class="case-lead">{c.lead}{c.link && <><br /><a class="under" href={c.link[1]}>{c.link[0]}</a></>}</p>
+        <dl>{c.facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+      </div>
+    </header>
+    <div class="case-cover" style={tone(c.cover ?? 'main')}>
+      <div class="desk"><img src={src(hs)} width={hw} height={hh} alt={`${p.name} home page, desktop`} fetchpriority="high" /></div>
+      <div class="mob"><img src={src(c.phone)} width="560" height="1212" alt={`${p.name} home page, mobile`} /></div>
+    </div>
+
+    {c.sections.map((s) => (
+      <section class:list={['case-section', { flush: s.flush }]} style={tone(s.tone)}><div class:list={{ wrap: !s.flush }}>
+        {s.title && <div class:list={['case-head', { solo: !s.text }]}><h2>{s.title}</h2>{s.text && <p>{s.text}</p>}</div>}
+        {s.blocks.map((b) => <>
+          {b.type === 'columns' && <div class="columns">{b.items.map(([h, t]) => <div><h3>{h}</h3><p>{t}</p></div>)}</div>}
+          {b.type === 'full' && <img class="full" src={src(b.img[0])} width={b.img[1]} height={b.img[2]} alt={b.alt} loading="lazy" />}
+          {b.type === 'shot' && <figure><div class="shot"><img src={src(b.img[0])} width={b.img[1]} height={b.img[2]} alt={`${p.name}: ${b.cap}`} loading="lazy" /></div><figcaption>{b.cap}</figcaption></figure>}
+          {b.type === 'pair' && <div class="pair">{b.imgs.map(([n, w, h, cap]) => <figure><div class="shot"><img src={src(n)} width={w} height={h} alt={`${p.name}: ${cap}`} loading="lazy" /></div><figcaption>{cap}</figcaption></figure>)}</div>}
+          {b.type === 'video' && <figure><div class="shot film"><video src={`/case/${slug}/${b.src}.mp4`} poster={src(b.src)} width={b.w} height={b.h} aria-label={b.alt} muted loop playsinline preload="none" controls></video><button type="button" class="film-toggle" hidden>Pause</button></div>{b.cap && <figcaption>{b.cap}</figcaption>}</figure>}
+          {b.type === 'compare' && <div class="compare" style="--x:50%">
+            <img src={src(b.after)} width="1440" height="2400" alt={`${p.name} page after the redesign`} loading="lazy" />
+            <img class="old" src={src(b.before)} width="1440" height="2400" alt={`${p.name} page before the redesign`} loading="lazy" />
+            <span class="tag">Before</span><span class="tag right">After</span><i></i>
+            <input type="range" min="0" max="100" value="50" aria-label="Compare the old and new page" />
+          </div>}
+          {b.type === 'table' && <div class="diff" role="table">{[b.head, ...b.rows].map((r, i) => <div role="row">{r.map((x, j) => <div role={i === 0 ? 'columnheader' : j === 0 ? 'rowheader' : 'cell'} data-h={b.head[j]}>{x}</div>)}</div>)}</div>}
+          {b.type === 'fonts' && <div class="fonts">{b.items.map((f) => <div style={`font-family:${f.family};font-weight:${f.weight ?? 400}`}><p class="aa" aria-hidden="true">Aa</p><h3>{f.name}</h3><p class="use">{f.use}</p><p class="abc" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</p></div>)}</div>}
+          {b.type === 'colors' && <ul class="colors">{b.items.map(([n, h, t]) => <li style={`background:${h};color:${t}`}><b>{n}</b><span>{h}</span></li>)}</ul>}
+          {b.type === 'photos' && <ul class="photos">{b.imgs.map(([n, cap]) => <li><div class="shot"><img src={src(n)} alt={cap} loading="lazy" /></div><p>{cap}</p></li>)}</ul>}
+          {b.type === 'systems' && <ul class="systems">{b.imgs.map(([n, name, t]) => <li><div class="shot"><img src={src(n)} width="1440" height="742" alt={`${name}, ${t.toLowerCase()}`} loading="lazy" /></div><h3>{name}<span>{t}</span></h3></li>)}</ul>}
+          {b.type === 'phones' && <div class="phones" tabindex="0" role="group" aria-label="Mobile screens">
+            {b.video && <div class="film"><video src={`/case/${slug}/${b.video[0]}.mp4`} poster={src(b.video[0])} width={b.video[1]} height={b.video[2]} aria-label={`Scrolling ${p.name} on a phone`} muted loop playsinline preload="none" controls></video><button type="button" class="film-toggle" hidden>Pause</button></div>}
+            {b.imgs.map((n) => <div><img src={src(n)} width={b.w} height={b.h} alt={`${p.name}, mobile screen`} loading="lazy" /></div>)}
+          </div>}
+        </>)}
+      </div></section>
+    ))}
+  </article>
+
+  <a class="next wrap" data-study href={next.study}>
+    <span class="label">Next case study</span>
+    <span class="next-name h-xl">{next.name}</span>
+    <span class="cover"><span class="desk" style={`--h:${next.height}`}><img src={`/work/${next.slug}.webp`} width="1280" height={next.height} alt="" loading="lazy" /></span></span>
+  </a>
+  <Contact />
+</Base>

@@ -1,0 +1,59 @@
+---
+import '@fontsource-variable/manrope/wght.css';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site.js';
+const { title, description, schema = [], loader = false, noindex = false, image = '/og.jpg' } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL(image, Astro.site).href;
+const graph = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Person', '@id': new URL('/#aizaz', Astro.site).href, name: site.name, url: new URL('/', Astro.site).href, image: new URL('/aizaz-raza.webp', Astro.site).href,
+    jobTitle: 'UI/UX designer and front-end developer', email: site.email, sameAs: [site.linkedin, site.behance],
+    knowsAbout: ['Web design', 'UI/UX design', 'Figma', 'WordPress', 'Elementor Pro', 'HTML', 'CSS', 'JavaScript', 'GSAP'] },
+  ...schema ] };
+---
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={og} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0c0c0a" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
+  <script is:inline define:vars={{ loader }}>
+    // Decide before first paint whether motion and the loader run.
+    (function () {
+      var root = document.documentElement;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      root.classList.add('motion');
+      // The loader plays on every visit and refresh, but not when coming back from another page of the site.
+      var inside = false;
+      try { inside = sessionStorage.getItem('inside') === '1'; sessionStorage.removeItem('inside'); } catch (e) {}
+      if (loader && !inside && !location.hash) root.classList.add('loading');
+      // If the script file never arrives, show the page anyway.
+      setTimeout(function () { if (!window.__ready) root.classList.remove('motion', 'loading'); }, 4000);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {loader && <div class="loader" aria-hidden="true"><div class="loader-frame"><i></i><i></i><i></i><i></i></div><p>{site.name}</p></div>}
+  <div class="page">
+    <Nav />
+    <main id="main"><slot /></main>
+    <Footer />
+  </div>
+  <script>import '../scripts/main.js';</script>
+</body>
+</html>

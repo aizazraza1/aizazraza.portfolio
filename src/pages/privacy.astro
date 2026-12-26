@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Privacy | Aizaz Raza" description="What the contact form on this site collects, where it goes and how to have it deleted.">
+  <section class="hero wrap text" id="top">
+    <h1 class="h-xl"><span class="l">Privacy</span></h1>
+    <h2>What the form collects</h2><p>Your name, your email address, your website link if you add one, and your message. I use them only to reply to you.</p>
+    <h2>Where it goes</h2><p>The site is hosted by Vercel. Messages are delivered to my inbox through Resend. I don’t sell or share them.</p>
+    <h2>Cookies</h2><p>This site sets no tracking cookies. Your browser remembers that you have seen the opening animation until you close the tab.</p>
+    <h2>Deleting your details</h2><p>Write to <a class="under" href={`mailto:${site.email}`}>{site.email}</a> and I’ll delete your message.</p>
+  </section>
+</Base>

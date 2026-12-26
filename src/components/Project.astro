@@ -1,0 +1,17 @@
+---
+const { p, big = false, eager = false, showType = false, tag: Tag = 'h3' } = Astro.props;
+const load = eager ? 'eager' : 'lazy';
+const Cover = p.study ? 'a' : 'div';
+---
+<article class:list={['project', { big }]}>
+  <Cover class:list={['cover', { phone: p.phone }]} {...(p.study ? { href: p.study, 'aria-label': `${p.name}, open the case study`, 'data-study': p.slug } : {})}>
+    <div class="desk" style={`--h:${p.height}`}>
+      <img src={`/work/${p.slug}.webp`} width="1280" height={p.height} alt={`${p.name} website, desktop view`} loading={load} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+    </div>
+    {p.phone && <div class="mob"><img src={`/work/${p.slug}-m.webp`} width="390" height="800" alt={`${p.name} website, mobile view`} loading={load} decoding="async" /></div>}
+  </Cover>
+  <div class:list={['caption', { split: showType }]}>
+    <Tag class="caption-name">{p.name}</Tag>
+    <p>{showType ? p.type : p.text}{p.study && <> <a class="under" data-study href={p.study}>{showType ? 'Case study' : 'Read the case study'}</a></>}</p>
+  </div>
+</article>

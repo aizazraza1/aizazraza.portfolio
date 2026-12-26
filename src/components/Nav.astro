@@ -1,0 +1,13 @@
+---
+const links = [['Work', '/work'], ['Services', '/#services'], ['About', '/#about'], ['Contact', '/#contact']];
+---
+<header class="bar"><div class="nav">
+  <a class="logo" href="/"><span class="dot"></span>Aizaz Raza</a>
+  <nav aria-label="Main">
+    <ul>{links.map(([t, h]) => <li><a class="line" href={h}>{t}</a></li>)}</ul>
+  </nav>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</div></header>
+<div class="menu" id="menu" hidden>
+  <ul>{links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+</div>

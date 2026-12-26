@@ -1,0 +1,15 @@
+---
+// A full-screen project on the home page, in the client's own color. Stages stack on top of each other while scrolling.
+const { p } = Astro.props;
+const [bg, fg] = p.stage;
+---
+<article class:list={['stage', { phone: p.phone }]} style={`--bg:${bg};--fg:${fg}`}>
+  <div class="stage-in wrap">
+    <h3 class="h-xl">{p.name}</h3>
+    <div class="stage-text"><p>{p.text}</p>{p.study && <a class="button" data-study href={p.study}><span data-t="Read the case study">Read the case study</span></a>}</div>
+    <div class="stage-screen">
+      <div class="desk" style={`--h:${p.height}`}><img src={`/work/${p.slug}.webp`} width="1280" height={p.height} alt={`${p.name} website, desktop view`} loading="lazy" decoding="async" /></div>
+      {p.phone && <div class="mob"><img src={`/work/${p.slug}-m.webp`} width="390" height="800" alt={`${p.name} website, mobile view`} loading="lazy" decoding="async" /></div>}
+    </div>
+  </div>
+</article>

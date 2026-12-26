@@ -1,0 +1,26 @@
+---
+import { site } from '../data/site.js';
+const { Tag = 'h2' } = Astro.props;
+---
+<div class="coral-band"><section class="wrap" id="contact">
+  <div>
+    <Tag class="statement">Have a website that needs work? Send me the link and I’ll tell you the first three things I’d change.</Tag>
+    <form class="form" id="contact-form" action="/api/contact" method="post">
+      <label class="field"><span>Name</span><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder=" " /></label>
+      <label class="field"><span>Email</span><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder=" " /></label>
+      <label class="field"><span>Website link</span><input id="f-site" name="website" type="text" inputmode="url" autocomplete="url" maxlength="300" placeholder=" " /></label>
+      <label class="field"><span>What do you need?</span><textarea id="f-need" name="message" rows="1" required maxlength="4000" placeholder=" "></textarea></label>
+      <label class="trap" aria-hidden="true">Leave this empty<input name="company" tabindex="-1" autocomplete="off" /></label>
+      <div class="form-end">
+        <button class="button ink" type="submit"><span data-t="Send message">Send message</span></button>
+        <ul class="direct">
+          <li><a class="line" href={site.whatsapp}>WhatsApp</a></li>
+          <li><a class="line" href={`mailto:${site.email}`}>Email</a></li>
+          <li><a class="line" href={site.linkedin}>LinkedIn</a></li>
+          <li><a class="line" href={site.behance}>Behance</a></li>
+        </ul>
+      </div>
+      <p class="form-status" role="status" data-email={site.email}></p>
+    </form>
+  </div>
+</section></div>

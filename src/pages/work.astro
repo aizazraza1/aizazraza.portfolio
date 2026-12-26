@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Project from '../components/Project.astro';
+import { projects } from '../data/site.js';
+const types = ['All', ...new Set(projects.map((p) => p.type))];
+const schema = [{ '@type': 'CollectionPage', name: 'Work', mainEntity: { '@type': 'ItemList', itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name })) } }];
+---
+<Base title="Website design and WordPress projects | Aizaz Raza" description="Thirteen websites designed in Figma, built in WordPress, or both, for clients in the US, UK, Canada and Portugal." schema={schema}>
+  <section class="hero all-work wrap" id="top">
+    <h1 class="h-xl"><span class="l">Work</span></h1>
+    <div class="filter" role="group" aria-label="Filter projects">{types.map((t, i) => <button type="button" data-filter={t} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>
+    <div class="grid">{projects.map((p, i) => <div data-type={p.type}><Project p={{ ...p, phone: false }} showType eager={i < 2} tag="h2" /></div>)}</div>
+  </section>
+</Base>

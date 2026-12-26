@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import FigmaLive from '../components/FigmaLive.astro';
+import Stage from '../components/Stage.astro';
+import Contact from '../components/Contact.astro';
+import { projects, project, problems, services, history, questions } from '../data/site.js';
+const schema = [
+  { '@type': 'WebSite', name: 'Aizaz Raza', url: new URL('/', Astro.site).href },
+  { '@type': 'FAQPage', mainEntity: questions.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base loader title="Figma to WordPress designer and developer | Aizaz Raza"
+  description="Aizaz Raza designs websites in Figma and builds them himself in WordPress, Elementor Pro or custom code. Freelance and white-label work for the US and EU." schema={schema}>
+  <section class="hero wrap" id="top">
+    <h1 class="h-xl"><span class="l">Websites designed in Figma</span> <span class="l dim">and built by the same person.</span></h1>
+    <div class="intro">
+      <p>UI/UX designer and{' '}<br />front-end developer</p>
+      <p>WordPress, Elementor Pro,{' '}<br />HTML, CSS and JavaScript</p>
+      <p>Available for freelance{' '}<br />and white-label work</p>
+      <a class="button white" href="#contact"><span data-t="Send me your site">Send me your site</span></a>
+    </div>
+  </section>
+  <section class="opener" aria-label="Merit House">
+    <FigmaLive />
+    <div class="opener-text wrap"><h2 class="caption-name">Merit House</h2><p>{project('merit-house').text} <a class="under" href={project('merit-house').study}>Read the case study</a></p></div>
+  </section>
+
+  <section class="stages" id="work" aria-label="Selected work">
+    {['real-life-photography', 'inovtech', 'up-and-running', 'wise-agriculture', 'pergovista'].map((k) => <Stage p={project(k)} />)}
+  </section>
+  <a class="all wrap" href="/work"><span class="h-xl">All {projects.length} projects</span><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M8 30h44M32 10l20 20-20 20" /></svg></a>
+
+  <div class="paper"><section class="wrap problems">
+    <h2 class="h-lg">Most of the sites I get asked to redesign have the same four problems.</h2>
+    <ul>{problems.map(([a, b]) => <li><h3><span>{a}</span></h3><p>{b}</p></li>)}</ul>
+  </section></div>
+
+  <section class="wrap wide" id="services">
+    <h2 class="label">Services</h2>
+    <ul class="services">{services.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ul>
+  </section>
+
+  <div class="paper"><section class="wrap about" id="about">
+    <div class="about-text">
+      <h2 class="label">About</h2>
+      <p class="statement" data-words>I’m Aizaz, a UI/UX designer and front-end developer in Pakistan. For more than four years I’ve designed and built websites for agencies and their clients.</p>
+      <table><tbody>{history.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody></table>
+    </div>
+    <img class="me" src="/aizaz-raza-cutout.webp" width="1000" height="1638" alt="Aizaz Raza" loading="lazy" />
+  </section></div>
+
+  <section class="band wrap" id="questions">
+    <h2 class="label">Questions</h2>
+    <div class="content faq">{questions.map(([q, a], i) => <details open={i === 0}><summary><h3>{q}</h3><i></i></summary><div class="answer"><p>{a}</p></div></details>)}</div>
+  </section>
+  <Contact />
+</Base>

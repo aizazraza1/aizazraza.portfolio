@@ -1,0 +1,37 @@
+---
+// The Merit House hero twice: as a Figma layout and as the finished page. The line between them follows the pointer.
+const cols = Array.from({ length: 12 }, (_, i) => 105 + i * 104.5);
+const nav = [[391, 'Home'], [477, 'Newsletter Tour'], [640, 'For Leaders'], [769, 'For Brands'], [891, 'About']];
+const handles = [[95, 344], [664, 344], [95, 504], [664, 504]];
+---
+<div class="figma-live" style="--x:50%">
+  <img src="/work/merit-house-hero.webp" width="1440" height="810" alt="Merit House home page, finished site" fetchpriority="high" />
+  <div class="draft"><svg viewBox="0 0 1440 810" aria-hidden="true">
+    <rect width="1440" height="810" fill="#1e1e1e" />
+    <g fill="#e8604c" opacity=".06">{cols.map((x) => <rect x={x} width="80" height="810" />)}</g>
+    <g fill="none" stroke="#8d8c88" stroke-width="1.4">
+      <rect x="108" y="30" width="140" height="58" /><path d="M108 30l140 58M248 30l-140 58" />
+      <rect x="1077" y="29" width="258" height="60" /><path d="M431 298h180M392 73h46" />
+      <rect x="105" y="616" width="258" height="61" /><rect x="385" y="616" width="258" height="61" />
+      <rect x="786" y="153" width="514" height="648" /><path d="M786 153l514 648M1300 153L786 801" opacity=".5" />
+      <rect x="724" y="436" width="214" height="82" fill="#1e1e1e" />
+    </g>
+    <g class="sans" fill="#c9c8c4">
+      {nav.map(([x, t]) => <text x={x} y="65">{t}</text>)}
+      <text x="1146" y="65">Schedule a Call</text><text x="105" y="304" font-size="16">THOUGHT LEADERSHIP &amp; GHOSTWRITING</text>
+      <text x="105" y="551">We ghostwrite newsletters, Substacks, and LinkedIn content so you can</text><text x="105" y="576">make more money and grow your reach.</text>
+      <text x="174" y="652">Schedule a Call</text><text x="461" y="652">See Our Work</text>
+    </g>
+    <g class="serif" fill="none" stroke="#f6f5f2" stroke-width="1.3">
+      <text x="105" y="408" font-size="76" textLength="498">Content that Makes</text><text x="105" y="485" font-size="76">You <tspan font-style="italic" x="214" textLength="326">More Money</tspan></text>
+      <text x="740" y="475" font-size="31">Meet Lauren</text>
+    </g>
+    <g class="pick">
+      <rect x="95" y="344" width="569" height="160" fill="none" stroke="#e8604c" stroke-width="2" />
+      {handles.map(([x, y]) => <rect x={x - 5} y={y - 5} width="10" height="10" fill="#f6f5f2" stroke="#e8604c" stroke-width="2" />)}
+      <rect x="333" y="514" width="94" height="24" rx="3" fill="#e8604c" /><text class="sans" x="380" y="531" font-size="14" font-weight="600" fill="#0c0c0a" text-anchor="middle">569 × 160</text>
+    </g>
+  </svg></div>
+  <span class="tag">Figma</span><span class="tag right">Live site</span><i></i>
+  <input type="range" min="0" max="100" value="50" aria-label="Compare the Figma layout with the finished site" />
+</div>
