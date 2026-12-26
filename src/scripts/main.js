@@ -174,6 +174,13 @@ function scrollMotion() {
     const tl = gsap.timeline({ scrollTrigger: { trigger: li, start: 'top 72%', once: true } });
     tl.fromTo($('h3 span', li), { '--s': '0%' }, { '--s': '100%', duration: 0.8, ease: 'power3.inOut' }).to($('h3', li), { opacity: 0.45, duration: 0.4, ease: 'none' }, 0.5).from($('p', li), { opacity: 0, y: 14, duration: 0.5, ease: 'power3.out' }, 0.55);
   }
+  // One sentence holds the whole screen and lights up word by word as you scroll.
+  for (const el of $$('[data-read]')) {
+    const s = SplitText.create(el, { type: 'words' });
+    gsap.timeline({ scrollTrigger: { trigger: el.closest('.read'), start: 'top 45%', end: 'bottom bottom', scrub: 0.4 } })
+      .fromTo(s.words, { opacity: 0.13 }, { opacity: 1, duration: 1, stagger: 0.55, ease: 'none' })
+      .to({}, { duration: 1.6 });
+  }
   for (const el of $$('[data-words]')) {
     const s = SplitText.create(el, { type: 'words' });
     const c = getComputedStyle(el);

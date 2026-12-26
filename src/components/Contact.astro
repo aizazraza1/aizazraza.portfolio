@@ -4,7 +4,7 @@ const { Tag = 'h2' } = Astro.props;
 ---
 <div class="coral-band"><section class="wrap" id="contact">
   <div>
-    <Tag class="statement">Have a website that needs work? Send me the link and I’ll tell you the first three things I’d change.</Tag>
+    <Tag class="statement" data-words>Have a website that needs work? Send me the link and I’ll tell you the first three things I’d change.</Tag>
     <form class="form" id="contact-form" action="/api/contact" method="post">
       <label class="field"><span>Name</span><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder=" " /></label>
       <label class="field"><span>Email</span><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder=" " /></label>
