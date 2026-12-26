@@ -93,6 +93,7 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--white);transition:backgroun
 
 /* The phone screen shows on tablet and desktop only. */
 @media(min-width:700px){.stage .mob{display:block;position:absolute;right:0;top:22%;width:26%;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px -20px rgb(0 0 0/.5)}}
+@media(min-width:700px) and (max-width:1023px) and (min-height:900px){.stage .mob{top:44%}}
 @media(min-width:1024px){.stage.phone .desk{margin-left:0;width:84%}.stage.phone .stage-screen{width:min(100%,calc((100svh - 290px)*2.26));justify-self:center}.stage .mob{top:9%;width:20%}}
 .all{position:relative;display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:clamp(72px,9vw,130px);transition:color .3s}.all svg{flex:none;width:clamp(36px,6vw,84px);transition:transform .4s var(--ease)}
 @media(hover:hover){.all:hover{color:var(--coral)}.all:hover svg{transform:translateX(12px)}}
