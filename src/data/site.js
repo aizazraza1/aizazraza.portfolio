@@ -14,7 +14,7 @@ export const projects = [
   { slug: 'real-life-photography', name: 'Real Life Photography', type: 'Design and build', phone: true, height: 1456, stage: ['#E6DDD0', '#0F0E0C'], text: 'Photo studio in Dublin, Georgia. Redesign with a video hero.', study: '/work/real-life-photography' },
   { slug: 'pergovista', name: 'Pergovista', type: 'Design and build', phone: true, height: 1456, stage: ['#A98C50', '#0C0C0A'], text: 'Aluminum pergolas from Portugal. 11 pages, six of them products.', study: '/work/pergovista' },
   { slug: 'wise-agriculture', name: 'Wise Agriculture', type: 'Design and build', phone: true, height: 2184, stage: ['#0D0E3A', '#FFFFFF'], text: 'Livestock equipment supplier in the UK. New home page, mega menu and quote form.' },
-  { slug: 'inovtech', name: 'Inovtech', type: 'Design', phone: true, height: 2702, stage: ['#2C54A8', '#FFFFFF'], text: 'Digital agency. Home, about, services and project pages designed in Figma.' },
+  { slug: 'inovtech', name: 'Inovtech', type: 'Design', phone: true, height: 2702, stage: ['#2C54A8', '#FFFFFF'], text: 'Digital agency. Home, about, services and project pages designed in Figma.', study: '/work/inovtech' },
   { slug: 'up-and-running', name: 'Up & Running', type: 'Design and build', phone: true, height: 2160, stage: ['#FFC61A', '#0C0C0A'], text: 'Web agency in North Dakota. Redesigned in Figma, built in WordPress.' },
   { slug: 'brights-hauling', name: 'Bright’s Hauling', type: 'Design and build', height: 1456 },
   { slug: 'stesh', name: 'Stesh', type: 'Design', height: 2578 },

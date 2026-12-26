@@ -121,4 +121,36 @@ export const cases = {
       { tone: 'main', title: 'Mobile', text: 'Screens from the live site.', blocks: [{ type: 'phones', imgs: ['m1', 'm2', 'm3', 'm4'], w: 485, h: 950 }] },
     ],
   },
+  inovtech: {
+    title: 'Agency website design in Figma: Inovtech | Aizaz Raza',
+    description: 'UI design for Inovtech, an agency offering design, development and marketing. Home, about, projects, services and a service detail page, designed in Figma.',
+    lead: 'Website design for an agency that offers design, development and marketing.',
+    hero: ['hero', 1440, 1212], phone: '/work/inovtech-m.webp',
+    facts: [['Scope', 'UI design'], ['Pages', 'Home, about, projects, services and service detail'], ['Tools', 'Figma']],
+    font: "'Syne', sans-serif", body: "'Quicksand', sans-serif", tones: { main: ['#3358A5', '#FFFFFF', '#DCE6F3'], light: ['#FFFFFF', '#000000', '#4C5665'], alt: ['#E6EEF6', '#000000', '#4C5665'] },
+    sections: [
+      { tone: 'light', title: 'For an agency, the website is the first piece of work a client judges.', blocks: [
+        { type: 'columns', items: [
+          ['The goal', 'Show the agency’s style straight away, then make its services and work easy to find.'],
+          ['The idea', 'Very large type, plenty of white space and one main blue. Photos are cut into stepped shapes, and thin line art connects every page.'],
+        ] },
+      ] },
+      { tone: 'alt', title: 'Home page', text: 'Lines, circles and a hand-drawn arrow keep a simple layout from feeling plain.', blocks: [
+        { type: 'shot', img: ['hero', 1440, 1212], cap: 'Hero with the photo cut into a stepped shape' },
+        { type: 'shot', img: ['numbers', 1440, 740], cap: 'Two overlapping circles hold the main figures, so they get noticed first' },
+        { type: 'shot', img: ['cards', 1440, 1000], cap: 'Each service card has a small illustration that explains it before the text does' },
+      ] },
+      { tone: 'main', title: 'Type and color', text: 'Syne is wide and has a lot of character, so it carries the headings. Quicksand is rounder and quieter for everything else.', blocks: [
+        { type: 'fonts', items: [{ name: 'Syne', family: "'Syne', sans-serif", use: 'Headings and menu', weight: 500 }, { name: 'Quicksand', family: "'Quicksand', sans-serif", use: 'Body text and numbers', weight: 500 }] },
+        { type: 'colors', items: [['Blue', '#3358A5', '#FFFFFF'], ['Mid blue', '#6D91C3', '#000000'], ['Light blue', '#AAC5E2', '#000000'], ['White', '#FFFFFF', '#000000']] },
+      ] },
+      { tone: 'light', title: 'Inner pages', text: 'The same header, line art and moving text strip connect every page.', blocks: [
+        { type: 'pair', imgs: [['about', 1440, 1366, 'About'], ['projects', 1440, 1366, 'Projects']] },
+        { type: 'pair', imgs: [['services', 1440, 1366, 'Services'], ['detail', 1440, 1366, 'Service detail']] },
+      ] },
+      { tone: 'alt', title: 'Start a project', text: 'The contact form opens in a popup. People pick a service and a budget first, then leave their details.', blocks: [
+        { type: 'shot', img: ['form', 1440, 1000], cap: 'Contact popup' },
+      ] },
+    ],
+  },
 };

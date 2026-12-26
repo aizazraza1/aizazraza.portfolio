@@ -1,5 +1,7 @@
 @font-face{font-family:'Instrument Serif';src:url(/fonts/instrument-serif.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Cormorant Garamond';font-weight:500;src:url(/fonts/cormorant-garamond-500.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Syne';font-weight:500;src:url(/fonts/syne-500.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Quicksand';font-weight:500;src:url(/fonts/quicksand-500.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'DM Sans';font-weight:400;src:url(/fonts/dm-sans-400.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'DM Sans';font-weight:500;src:url(/fonts/dm-sans-500.woff2) format('woff2');font-display:swap}
 :root{--ink:#0c0c0a;--panel:#1b1b19;--line:#2c2c29;--grey:#94938f;--white:#f6f5f2;--paper:#ecebe7;--coral:#e8604c;--pad:clamp(20px,4.17vw,60px);--gap:24px;--ease:cubic-bezier(.2,.8,.2,1);color-scheme:dark}

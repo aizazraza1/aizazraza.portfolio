@@ -10,9 +10,10 @@ const src = (n) => (n.startsWith('/') ? n : `/case/${slug}/${n}.webp`);
 const order = projects.filter((x) => cases[x.slug]);
 const next = order[(order.indexOf(p) + 1) % order.length];
 const tone = (t) => { const [bg, fg, dim] = c.tones[t]; return `--bg:${bg};--fg:${fg};--dim:${dim}`; };
+const year = c.facts.find(([k]) => k === 'Year')?.[1];
 const abs = (u) => new URL(u, Astro.site).href;
 const schema = [
-  { '@type': 'CreativeWork', name: `${p.name} website`, description: c.description, url: abs(`/work/${slug}`), image: abs(`/case/${slug}/og.jpg`), dateCreated: '2026', creator: { '@id': abs('/#aizaz') } },
+  { '@type': 'CreativeWork', name: `${p.name} website`, description: c.description, url: abs(`/work/${slug}`), image: abs(`/case/${slug}/og.jpg`), ...(year && { dateCreated: year }), creator: { '@id': abs('/#aizaz') } },
   { '@type': 'BreadcrumbList', itemListElement: [['Work', '/work'], [p.name, `/work/${slug}`]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(u) })) },
 ];
 const [hs, hw, hh] = c.hero;
